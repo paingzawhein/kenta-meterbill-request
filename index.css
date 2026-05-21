@@ -28,8 +28,19 @@
   --sticky-tape: oklch(0.92 0.05 85);   /* Vintage Masking Tape */
 
   /* Fonts */
-  --font-sans: 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+  --font-latin: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-mm: 'Yati Sans', 'Noto Sans Myanmar', system-ui, sans-serif;
+  --font-sans: 'Onest', 'Yati Sans', 'Noto Sans Myanmar', system-ui, sans-serif;
   --font-typewriter: 'Special Elite', 'Courier Prime', Courier, monospace;
+}
+
+@font-face {
+  font-family: 'Yati Sans';
+  src: url('fonts/YatiSans-Variable.ttf') format('truetype-variations'),
+       url('fonts/YatiSans-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 /* ==========================================================================
@@ -44,7 +55,7 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--desk-bg);
+  background-color: var(--paper);
   color: var(--ink);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -52,29 +63,14 @@ body {
   line-height: 1.5;
 }
 
-/* Desk environment wrapper - Rich Golden Teak Wood Planks */
+/* Full-bleed notebook page — no desk frame */
 .desk {
   min-height: 100vh;
   width: 100%;
-  padding: 2.5rem 1rem 4rem;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  
-  /* Wood planks structure using vertical repeating linear gradients */
-  background-color: #3b2314;
-  background-image:
-    /* Plank seams */
-    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0px, rgba(0, 0, 0, 0.45) 2px, transparent 2px),
-    /* Soft fine wood grain lines */
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 4px, transparent 4px, transparent 8px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 12px, transparent 12px, transparent 24px),
-    /* Natural wood growth rings and color variations */
-    radial-gradient(ellipse at 50% 0%, rgba(200, 120, 50, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
-  background-size: 160px 100%, 8px 100%, 24px 100%, 100% 100%;
-  
-  /* Soft shadow on wood desk mat edges */
-  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.6);
+  padding: 0;
 }
 
 /* ==========================================================================
@@ -86,21 +82,11 @@ body {
   position: relative;
   width: 100%;
   max-width: 32rem;
-  margin-top: 0.5rem;
 }
 
-/* Spiral spine design along the left margin */
+/* Spiral spine hidden in full-bleed mode */
 .notebook-spine {
-  position: absolute;
-  left: -12px;
-  top: 2rem;
-  bottom: 2rem;
-  width: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  z-index: 10;
-  pointer-events: none;
+  display: none;
 }
 
 .spine-ring {
@@ -119,26 +105,23 @@ body {
   flex: 1;
   position: relative;
   background-color: var(--paper);
-  border-radius: 4px 12px 12px 4px;
-  padding: 3.25rem 1.75rem 3.25rem 3.25rem; /* Extra left padding for rings & margin line */
-  box-shadow: 
-    0 12px 38px rgba(0, 0, 0, 0.35), 
-    0 3px 10px rgba(0, 0, 0, 0.2);
-  
+  padding: 2rem 1.25rem 3rem 2.5rem;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+
   /* Lined paper effect */
-  background-image: 
+  background-image:
     linear-gradient(var(--paper-lines) 1px, transparent 1px);
-  background-size: 100% 2.25rem; /* Adjusted for Burmese text line height */
+  background-size: 100% 2.25rem;
   background-position: 0 1.25rem;
-  
-  border-left: 8px solid var(--paper-dark);
+
   overflow: hidden;
 }
 
 /* Vertical ruled red margin line */
 .page-margin-line {
   position: absolute;
-  left: 2.5rem;
+  left: 1.75rem;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -210,12 +193,12 @@ body {
 }
 
 .hdr-title {
-  font-family: var(--font-typewriter);
+  font-family: var(--font-latin);
   font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 800;
+  line-height: 1.15;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin-top: 0.125rem;
 }
 
@@ -303,21 +286,22 @@ body {
 /* Schematic Sketch illustration of Sun and hills */
 .sky-illustration {
   width: 100%;
-  height: 9.5rem;
   position: relative;
   background: transparent;
+  margin-bottom: 0.75rem;
+  aspect-ratio: 5 / 2;
   overflow: hidden;
-  margin-bottom: 0.5rem;
 }
 
 .sketch-img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  object-position: center;
-  opacity: 0.35;
+  object-position: center 35%;
+  opacity: 0.6;
   mix-blend-mode: multiply;
-  filter: sepia(0.3) contrast(0.9);
+  filter: sepia(0.2) contrast(0.95);
   pointer-events: none;
 }
 
@@ -1021,3 +1005,353 @@ body {
     margin: 0;
   }
 }
+
+/* ==========================================================================
+   MODERN UI PASS — rounded corners, soft shadows, less skeuomorphism
+   ========================================================================== */
+
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --shadow-1: 0 1px 2px rgba(20,20,30,0.04), 0 1px 3px rgba(20,20,30,0.06);
+  --shadow-2: 0 4px 12px rgba(20,20,30,0.06), 0 2px 4px rgba(20,20,30,0.05);
+  --shadow-3: 0 12px 32px rgba(20,20,30,0.10), 0 4px 8px rgba(20,20,30,0.06);
+  --border-soft: oklch(0.92 0.006 80);
+}
+
+/* Page shell */
+.notebook-page {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  background-image: none; /* drop ruled lines */
+  padding: 2rem 1.5rem 2.5rem;
+}
+.page-margin-line { display: none; } /* drop red margin */
+
+/* Header */
+.hdr-stamp {
+  border-style: solid;
+  border-color: var(--border-soft);
+  border-radius: var(--radius-md);
+  transform: none;
+  opacity: 1;
+}
+
+/* Cards & inputs */
+.paper-pocket {
+  border-radius: var(--radius-md);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-1);
+}
+.amt-field {
+  border-radius: var(--radius-sm);
+  border-color: var(--border-soft);
+  background-color: var(--paper);
+  box-shadow: none;
+}
+.search-input-wrapper {
+  border-radius: var(--radius-md);
+  border-color: var(--border-soft);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-1);
+  padding: 0.625rem 0.875rem;
+}
+.search-dropdown-list {
+  border-radius: var(--radius-md);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-3);
+  padding: 0.375rem;
+}
+.search-result-btn { border-radius: var(--radius-sm); padding: 0.625rem 0.75rem; }
+
+/* Preset chips → pill buttons */
+.preset-chip {
+  border-radius: 999px;
+  border-color: var(--border-soft);
+  padding: 0.625rem 0.5rem;
+  box-shadow: var(--shadow-1);
+}
+.preset-chip--active {
+  background-color: var(--stamp-red);
+  border-color: var(--stamp-red);
+  color: #fff;
+  box-shadow: 0 2px 6px oklch(0.5 0.13 32 / 0.25);
+}
+
+/* Selected customer */
+.masking-tape { display: none; }
+.selected-card-wrap { padding-top: 0; }
+.card-paper {
+  border-radius: var(--radius-md);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-1);
+  padding: 0.875rem 1rem;
+}
+.avatar-stamp { border-radius: 999px; border-color: var(--border-soft); }
+.tag-code { border-radius: 999px; padding: 0.125rem 0.5rem; }
+.btn-notebook-action { border-radius: 999px; border-color: var(--border-soft); padding: 0.375rem 0.875rem; }
+
+/* Submit button — solid pill */
+.ink-stamp-btn { width: 100%; padding: 0; }
+.stamp-border {
+  border: 0;
+  background-color: var(--stamp-red);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1.25rem;
+  transform: none;
+  box-shadow: 0 6px 16px oklch(0.5 0.13 32 / 0.28);
+  width: 100%;
+}
+.ink-stamp-btn:hover:not(:disabled) .stamp-border {
+  background-color: var(--stamp-red-hover);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 22px oklch(0.5 0.13 32 / 0.35);
+}
+.ink-stamp-btn:active:not(:disabled) { transform: scale(0.99); }
+.ink-stamp-btn:disabled .stamp-border {
+  background-color: var(--ink-wash);
+  color: var(--ink-light);
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Feedback */
+.notebook-msg { border-radius: var(--radius-md); border-style: solid; }
+
+/* Sticky note → modern summary card */
+.sticky-note {
+  position: static;
+  transform: none;
+  width: 100%;
+  background-color: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  padding: 0.875rem 1rem;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.sticky-note:hover { transform: none; }
+.sticky-pin { display: none; }
+.sticky-content { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
+
+/* Ledger rows */
+.ledger-rows { gap: 0.375rem; }
+.ledger-row {
+  border-bottom: 0;
+  background-color: var(--paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  height: auto;
+  padding: 0.75rem 0.875rem;
+  box-shadow: var(--shadow-1);
+}
+.ledger-date-tag { border-bottom: 0; }
+
+/* ==========================================================================
+   TYPE WEIGHT + COLOR PASS
+   ========================================================================== */
+:root {
+  --accent-teal: oklch(0.55 0.09 200);
+  --accent-amber: oklch(0.68 0.13 75);
+  --accent-violet: oklch(0.52 0.13 290);
+}
+
+/* Burmese fallback chain: Yati Sans first */
+:root {
+  --font-sans: 'Yati Sans', 'Onest', 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+/* Bold all Burmese (Yati Sans) by default */
+body { font-weight: 600; }
+.hdr-subtitle,
+.village-label,
+.village-val,
+.section-title,
+.amt-label,
+.cust-title,
+.tag-code,
+.tag-phone,
+.ledger-name,
+.ledger-code,
+.sticky-label,
+.sticky-sub,
+.empty-state-text,
+.footer-text,
+.notebook-msg { font-family: var(--font-mm); font-weight: 700; }
+
+.hdr-title,
+.stamp-title { font-family: var(--font-latin); }
+
+/* Header */
+.hdr { gap: 0; padding-bottom: 0.5rem; }
+.hdr-text { gap: 0.25rem; }
+.hdr-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 0;
+}
+.hdr-subtitle {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-teal);
+  text-transform: none;
+}
+.village-tag {
+  margin-top: 0.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.village-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-med);
+  background-color: var(--ink-wash);
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+}
+.village-val {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--stamp-red);
+  border-bottom: 0;
+  padding-right: 0;
+}
+
+/* Section titles — accent color */
+.section-title {
+  color: var(--accent-violet);
+  font-weight: 800;
+}
+
+/* Amount label */
+.amt-label { color: var(--accent-teal); font-weight: 800; }
+.handwritten-input { font-family: var(--font-typewriter); }
+.currency-symbol-my { color: var(--ink-med); font-weight: 800; }
+
+/* Customer card accents */
+.cust-title { font-weight: 800; }
+.tag-code { color: var(--stamp-red); font-weight: 700; }
+.tag-phone { color: var(--ink-med); font-weight: 600; }
+
+/* Sticky / tally */
+.sticky-label { color: var(--accent-teal); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.6875rem; }
+.sticky-amount { color: var(--stamp-red); }
+.sticky-sub { color: var(--ink-med); font-weight: 700; }
+
+/* Ledger date pill */
+.ledger-date-tag {
+  background-color: var(--ink-wash);
+  color: var(--ink-med);
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.ledger-name { font-weight: 800; }
+.ledger-amt { color: var(--stamp-red); font-weight: 800; }
+
+/* ==========================================================================
+   FINAL PASS — full-bleed, single accent (red only)
+   ========================================================================== */
+
+/* Collapse all accents → stamp-red */
+:root {
+  --accent-teal: var(--stamp-red);
+  --accent-amber: var(--stamp-red);
+  --accent-violet: var(--stamp-red);
+}
+
+/* Notebook = the page itself, no frame */
+.notebook-container {
+  max-width: 40rem;
+  width: 100%;
+}
+.notebook-page {
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--paper);
+  background-image: none;
+  padding: 1.5rem 1.25rem 3rem;
+  min-height: 100vh;
+}
+
+/* Tablet+ — comfortable reading width, still no card chrome */
+@media (min-width: 48rem) {
+  .notebook-page { padding: 2.5rem 2rem 4rem; }
+}
+
+/* Mobile tightening */
+@media (max-width: 30rem) {
+  .notebook-page { padding: 1rem 1rem 2.5rem; }
+  .hdr-title { font-size: 1.625rem; }
+  .preset-chips { grid-template-columns: repeat(2, 1fr); }
+  .handwritten-input { font-size: 1.875rem; }
+  .stamp-border { padding: 0.85rem 1rem; }
+  .stamp-title { font-size: 1.0625rem; }
+}
+
+/* Drop decorative dividers — they add visual noise */
+.notebook-divider { display: none; }
+
+/* Header subtitle: same color as body text, not teal */
+.hdr-subtitle { color: var(--ink-med); }
+.amt-label { color: var(--ink-med); }
+.section-title { color: var(--ink); }
+.sticky-label { color: var(--ink-med); }
+
+/* ==========================================================================
+   BURMESE LINE-HEIGHT — Yati Sans needs more vertical room
+   ========================================================================== */
+
+/* Bigger village name in header */
+.village-val {
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+.village-label { line-height: 1.5; }
+
+/* All Burmese-rendered text gets taller line-height + a bit more breathing room */
+body,
+.search-field,
+.search-field::placeholder,
+.cust-title,
+.section-title,
+.amt-label,
+.ledger-name,
+.empty-state-text,
+.notebook-msg,
+.stamp-title,
+.hdr-subtitle,
+.sticky-sub { line-height: 1.7; }
+
+/* Inputs: extra vertical padding so descenders/stacking marks don't get clipped */
+.search-input-wrapper { padding: 0.85rem 1rem; }
+.search-field { padding: 0.25rem 0; font-size: 1rem; }
+.amt-entry-container { padding: 1.125rem 1rem; }
+.amt-field { padding: 0.625rem 0.875rem; }
+
+/* Card text */
+.card-paper { padding: 1rem; }
+.cust-title { font-size: 1.125rem; }
+
+/* Submit button — taller to fit Burmese */
+.stamp-border { padding: 1.1rem 1.25rem; }
+.stamp-title { font-size: 1.25rem; }
+
+/* Search results / dropdown */
+.search-result-btn { padding: 0.75rem 0.875rem; }
+.result-name { line-height: 1.5; }
+
+/* Ledger rows */
+.ledger-row { padding: 0.875rem 1rem; }

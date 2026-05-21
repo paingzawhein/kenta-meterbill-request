@@ -4,8 +4,18 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   
-  // ── MOCK DATA ──
-  const currentProject = { id: "p1", name: "ဟင်္သာတ - ဧရာဝတီ မီနီဂရစ်" };
+  // ── PROJECTS / SITES DATABASE ──
+  // `name_my` is the Burmese village name. New column for future records.
+  const projects = [
+    { code: "KCG", name_my: "ကွမ်းခြံကြီး" },
+    { code: "LTG", name_my: "လူတော်ကြီး" },
+    { code: "KB",  name_my: "ကန်ဘက်" },
+    { code: "AHP", name_my: "အထက်ပြွန်" }
+  ];
+
+  // Pick which site this operator is signed in to. Default = first.
+  const activeProjectCode = "KCG";
+  const currentProject = projects.find(p => p.code === activeProjectCode) || projects[0];
   
   const mockCustomers = [
     { id: "c1", name: "ဦးကွမ်းခြံကြီး", code: "HTD-001", phone: "09-452187314" },
@@ -94,9 +104,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
   ledgerDateEl.textContent = `${dayName}၊ ${dateNum} ${monthName} ${yearNum}`;
 
-  // Set Project Name
+  // Set Project Name — show Burmese name + site code
   setTimeout(() => {
-    villageNameEl.textContent = currentProject.name;
+    villageNameEl.textContent = `${currentProject.name_my} (${currentProject.code})`;
   }, 300);
 
   // ── FORMAT FUNCTIONS ──
