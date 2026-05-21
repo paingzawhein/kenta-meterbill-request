@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcadia Dispatch — အော်ပရေတာ မှတ်တမ်းစာအုပ်</title>
+  <!-- Google Fonts: Noto Sans Myanmar for clean burmese, Special Elite for stamp numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="desk">
+    <div class="notebook-container">
+      <!-- Spiral rings on the left side of the notebook -->
+      <div class="notebook-spine">
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+        <div class="spine-ring"></div>
+      </div>
+      
+      <main class="notebook-page">
+        <!-- Red margin line of the paper -->
+        <div class="page-margin-line"></div>
+        
+        <div class="page-content">
+          <!-- Header section -->
+          <header class="hdr">
+            <div class="hdr-stamp">
+              <svg viewBox="0 0 32 32" class="sun-stamp-svg" aria-hidden="true">
+                <circle cx="16" cy="16" r="6.5" class="stamp-core" />
+                <line x1="16" y1="6.5" x2="16" y2="3" class="stamp-ray" />
+                <line x1="16" y1="25.5" x2="16" y2="29" class="stamp-ray" />
+                <line x1="6.5" y1="16" x2="3" y2="16" class="stamp-ray" />
+                <line x1="25.5" y1="16" x2="29" y2="16" class="stamp-ray" />
+                <line x1="9.3" y1="9.3" x2="6.8" y2="6.8" class="stamp-ray" />
+                <line x1="22.7" y1="22.7" x2="25.2" y2="25.2" class="stamp-ray" />
+                <line x1="9.3" y1="22.7" x2="6.8" y2="25.2" class="stamp-ray" />
+                <line x1="22.7" y1="9.3" x2="25.2" y2="6.8" class="stamp-ray" />
+              </svg>
+            </div>
+            <div class="hdr-text">
+              <span class="hdr-subtitle">အော်ပရေတာ လက်စွဲမှတ်တမ်း</span>
+              <h1 class="hdr-title">Arcadia Dispatch</h1>
+              <div class="village-tag">
+                <span class="village-label">ဆိုလာမီနီဂရစ် -</span>
+                <span id="village-name" class="village-val">ချိတ်ဆက်နေသည်...</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Divider -->
+          <div class="notebook-divider">
+            <svg viewBox="0 0 400 10" class="divider-wave">
+              <path d="M 0 5 Q 10 0, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5 T 220 5 T 240 5 T 260 5 T 280 5 T 300 5 T 320 5 T 340 5 T 360 5 T 380 5 T 400 5" fill="none" stroke="var(--ink-light)" stroke-width="1" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+
+          <!-- Input Block: Bill Amount -->
+          <section class="section-amount">
+            <h2 class="section-title text-typewriter">၁။ ကျပ်ငွေပမာဏ သတ်မှတ်ရန်</h2>
+            
+            <!-- Ayeyarwaddy River/Region inspired sketch -->
+            <div class="sky-illustration">
+              <img src="village.png" alt="ဧရာဝတီမြစ်ကမ်းရွာ" class="sketch-img" />
+            </div>
+
+            <div class="paper-pocket">
+              <div class="amt-entry-container">
+                <span class="amt-label">ကျပ်ငွေပမာဏ</span>
+                <div class="amt-field">
+                  <input type="text" id="bill-amount" class="handwritten-input" inputmode="numeric" autocomplete="off" placeholder="၀" aria-label="ငွေတောင်းခံလွှာ ပမာဏ">
+                  <span class="currency-symbol-my">ကျပ်</span>
+                </div>
+                <span id="amount-hint" class="amt-hint">ငွေပမာဏ ရိုက်ထည့်ရန် နှိပ်ပါ</span>
+              </div>
+            </div>
+            
+            <!-- Quick Chips (Burmese values) -->
+            <div class="preset-chips">
+              <button type="button" class="preset-chip" data-val="5000">၅,၀၀၀</button>
+              <button type="button" class="preset-chip" data-val="10000">၁၀,၀၀၀</button>
+              <button type="button" class="preset-chip" data-val="20000">၂၀,၀၀၀</button>
+              <button type="button" class="preset-chip" data-val="50000">၅၀,၀၀၀</button>
+            </div>
+          </section>
+
+          <!-- Divider -->
+          <div class="notebook-divider">
+            <svg viewBox="0 0 400 10" class="divider-wave">
+              <path d="M 0 5 Q 10 0, 20 5 T 40 5 T 60 5 T 80 5 T 100 5 T 120 5 T 140 5 T 160 5 T 180 5 T 200 5 T 220 5 T 240 5 T 260 5 T 280 5 T 300 5 T 320 5 T 340 5 T 360 5 T 380 5 T 400 5" fill="none" stroke="var(--ink-light)" stroke-width="1" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+
+          <!-- Customer selection section -->
+          <section class="section-customer">
+            <h2 class="section-title text-typewriter">၂။ ငွေပေးချေမည့်သူ ရွေးချယ်ရန်</h2>
+            
+            <!-- Unselected Customer (Search mode) -->
+            <div id="search-container" class="search-wrap">
+              <div class="search-input-wrapper">
+                <input type="text" id="customer-search" class="search-field" placeholder="အမည် သို့မဟုတ် မီတာကုဒ်ဖြင့် ရှာဖွေရန်..." autocomplete="off">
+              </div>
+              <ul id="search-results" class="search-dropdown-list hidden">
+                <!-- Javascript populated results -->
+              </ul>
+              <p id="search-empty-msg" class="search-empty hidden">ထိုအမည် သို့မဟုတ် မီတာကုဒ်ဖြင့် သုံးစွဲသူ ရှာမတွေ့ပါ။</p>
+            </div>
+            
+            <!-- Selected Customer (Index card / tape style) -->
+            <div id="selected-customer-card" class="selected-card-wrap hidden">
+              <div class="masking-tape"></div>
+              <div class="card-paper">
+                <div class="card-details">
+                  <div class="avatar-stamp">
+                    <span id="cust-initial">ဦး</span>
+                  </div>
+                  <div class="cust-info">
+                    <span id="cust-name" class="cust-title">ဦးလှအောင်</span>
+                    <div class="cust-meta-row">
+                      <span id="cust-code" class="tag-code">YCP-015</span>
+                      <span id="cust-phone" class="tag-phone">09-456789123</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" id="btn-change-customer" class="btn-notebook-action">ပြင်ဆင်ရန်</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Validation / Submit feedback messages -->
+          <div id="feedback-msg" class="notebook-msg hidden"></div>
+
+          <!-- Submit stamp button -->
+          <div class="submit-action-container">
+            <button type="button" id="btn-submit-bill" class="ink-stamp-btn" disabled>
+              <div class="stamp-border">
+                <span id="stamp-text" class="stamp-title">ငွေတောင်းခံလွှာ တင်သွင်းမည်</span>
+                <span id="stamp-amount" class="stamp-sub-title"></span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Today's ledger list -->
+          <section class="section-ledger">
+            <div class="ledger-header">
+              <h2 class="section-title text-typewriter">နေ့စဉ် မှတ်တမ်းစာအုပ်</h2>
+              <span id="ledger-date" class="ledger-date-tag">ဗုဒ္ဓဟူးနေ့၊ ၂၀ မေ ၂၀၂၆</span>
+            </div>
+
+            <!-- Total Tally note (Post-it style) -->
+            <div id="tally-card" class="sticky-note hidden">
+              <div class="sticky-pin"></div>
+              <div class="sticky-content">
+                <span class="sticky-label">ယနေ့ ရရှိငွေ</span>
+                <div class="sticky-amount"><span id="total-collected-val">၀</span> <span class="sticky-currency-my">ကျပ်</span></div>
+                <span id="total-count-val" class="sticky-sub">စာရင်းသွင်းပြီး - ၀ စောင်</span>
+              </div>
+            </div>
+
+            <!-- Ruled list of bills -->
+            <div class="ledger-logbook">
+              <!-- Empty state: sketch illustration -->
+              <div id="ledger-empty" class="ledger-empty-state">
+                <div class="empty-icon-sketch">
+                  <svg viewBox="0 0 100 100" class="mini-sun-sketch">
+                    <circle cx="50" cy="50" r="14" fill="none" stroke="var(--ink-med)" stroke-width="1.2" />
+                    <line x1="50" y1="30" x2="50" y2="22" stroke="var(--ink-med)" stroke-width="1.2"/>
+                    <line x1="50" y1="70" x2="50" y2="78" stroke="var(--ink-med)" stroke-width="1.2"/>
+                    <line x1="30" y1="50" x2="22" y2="50" stroke="var(--ink-med)" stroke-width="1.2"/>
+                    <line x1="70" y1="50" x2="78" y2="50" stroke="var(--ink-med)" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                <p class="empty-state-text">ယနေ့အတွက် မီတာလွှာစာရင်းများ မရှိသေးပါ။ တင်သွင်းပြီးပါက ဤနေရာ၌ ပေါ်လာပါမည်။</p>
+              </div>
+
+              <!-- Ruled Table style listing -->
+              <ul id="ledger-list" class="ledger-rows hidden">
+                <!-- Javascript populated rows -->
+              </ul>
+            </div>
+          </section>
+
+          <!-- Footer -->
+          <footer class="notebook-footer">
+            <span class="footer-dot">•</span>
+            <span class="footer-text">ဆိုလာ မီနီဂရစ် မီတာခ ကောက်ခံမှု မှတ်တမ်း</span>
+            <span class="footer-dot">•</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
